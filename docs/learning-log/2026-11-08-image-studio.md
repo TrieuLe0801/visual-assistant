@@ -1,5 +1,29 @@
 # Learning Log — AI image studio MVP
 
+## Oil UI-informed UX proposal — 2026-12-11
+
+Added a prioritized, implementation-ready proposal backlog to `docs/ui-plan.md`
+for batch recovery, failed-version thumbnails, phone creation layout, version
+context and derived-action errors. The research compared the current React/CSS
+UI, browser tests, charter and ADRs with Oil UI's public workflow guidance and
+its stated open-source/Pro boundary. No Oil UI files or assets were imported;
+no application behavior changed.
+
+Read-only Playwright screenshots of synthetic library, create and detail states
+at 1440px and 390px showed the create submit below the initial phone viewport,
+a partially clipped version selector and a failed latest version replacing the
+library thumbnail. Screenshots stayed in `/tmp`; they were not committed and
+are not evidence of deployed behavior or a live provider.
+
+Verification: `git diff --check` passed; `uv run pytest -q` passed (62 tests);
+isort, Black, flake8 and Ruff checks passed; frontend `npm run build` passed.
+The first `npm run test:browser -- --workers=1` run reused an unrelated app on
+its fixed port 4173 and failed against that app's login UI. After starting this
+checkout's Vite server on port 4173 and confirming its `Studio ảnh AI` title,
+the same browser suite passed (30 desktop/mobile tests). These existing tests
+check current behavior, not the proposed changes. Live provider, deployed
+health and release: not run; this change is documentation only.
+
 ## Provider render latency — 2026-11-27
 
 Research found seven read-only LangSmith runs: provider `openai`, model
